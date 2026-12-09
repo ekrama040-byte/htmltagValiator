@@ -50,6 +50,20 @@ def tokenize(text):
             tokens.append(("DOCTYPE", "html", start))
             i = end + 1
 
+        elif text.startwith("</" , i):
+            end = text.find(">", i + 2)
+            if end == -1:
+                return None, f"Line {start}: Unclosed closing tag"
+            raw = text[i + 2:end]
+            name = raw.strip().lower()
+            if "<" in raw or not name.isalnum():
+                return None, f"Line {start}: Invalid closing tag"
+            
+            line += raw.count("\n")
+            tokens.append(("CLOSE", name, start))
+            i = end + 1
+
+
 
 
 
