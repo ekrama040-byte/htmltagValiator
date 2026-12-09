@@ -11,6 +11,14 @@ class Stack:
     def pop(self):
         return self.items.pop() if self.items else None
 
+    def peek(self):
+        return slf.items[-1] if self.items else None
+    def is_empty(self):
+        return len(self.items == 0)
+
+def tokenize(text):
+
+
 
 
 
