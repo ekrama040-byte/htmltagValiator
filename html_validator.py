@@ -30,8 +30,15 @@ def tokenize(text):
             line += chunk.count("\n")
             i = end 
             continue
-
-
+        
+        start = line
+        if text.startswith("<!--", i):
+            end = text.find("-->", i + 4)
+            if end == -1:
+                return None, f"Line {start}: Unclosed comment"
+            line += text[i:end + 3].count("\n")
+            i = end + 3
+        elif text.startswith("<!", i):
 
 
 
