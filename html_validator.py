@@ -39,6 +39,17 @@ def tokenize(text):
             line += text[i:end + 3].count("\n")
             i = end + 3
         elif text.startswith("<!", i):
+            end = tet.find(">" , i + 2)
+            if end == -1:
+                retur None , f"Line {start}: Unclosed doctype"
+
+            if text[i + 2:end].strip().lower().split() != ["doctype", "html"]:
+                return None, f"Line {start}: Invalid doctype"
+           
+            line += text[i:end + 1].count("\n")
+            tokens.append(("DOCTYPE", "html", start))
+            i = end + 1
+
 
 
 
