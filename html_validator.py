@@ -17,7 +17,19 @@ class Stack:
         return len(self.items == 0)
 
 def tokenize(text):
+    tokens = []
+    i,n,line = 0,len(text) , 1
 
+    while i < n :
+        if text[i] != "<":
+            end = text.find("<" , i)
+            if end == -1 :
+                end = n 
+            chunk = tet[i:end]
+            tokens.append(("TEXT",chunk,line))
+            line += chunk.count("\n")
+            i = end 
+            continue
 
 
 
