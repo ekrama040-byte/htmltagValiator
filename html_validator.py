@@ -24,7 +24,7 @@ class TagStack:
 
     def pop(self):
         if self.is_empty():
-             return None
+            return None
         node = self.head
         sef.head = self.head.next 
         return (self.head.tag_name, self.head.line_number )
