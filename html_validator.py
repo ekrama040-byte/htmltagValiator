@@ -80,8 +80,30 @@ def tokenize(text):
                     return None, f"Line {start}: Unexpected '<' inside tag"
                 j += 1
             
-            if qoute o
+            if qoute or j==n:
+                return None,f"Line{start}:Uncosed tag or quote"
             
+            raw = text[i + 1:j].strip()
+            self_close = raw.endswith("/")
+            if self_close:
+                raw = raw[:-1].strip()
+            
+            name = raw.split()[0].lower() if raw else ""
+            if not name or ot name[0].isalpha() or not name.isalnum():
+                return None, f"Line {start}: Invalid tag name"
+            
+            if name in VOID:
+                tokens.append(("VOID", name,start))
+            elif self_close:
+                return None, f"Line {start}: Non-void tag <{name}> cannot be self-closing"
+
+            else:
+                tokes.append(("OPEN",name,start))
+            i = j + 1
+        return tokens,None 
+
+
+
 
 
 
