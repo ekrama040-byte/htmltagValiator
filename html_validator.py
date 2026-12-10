@@ -62,6 +62,27 @@ def tokenize(text):
             line += raw.count("\n")
             tokens.append(("CLOSE", name, start))
             i = end + 1
+        
+        else:
+            j,quote = i +1 , None 
+            while j < n:
+                ch = text[j]
+                if ch == "\n":
+                    line += 1
+                if quote:
+                    if ch == qoute:
+                        qoute = None
+                elif ch in "'\"":
+                    quote = ch 
+                elif ch == ">":
+                    break 
+                elif ch == "<":
+                    return None, f"Line {start}: Unexpected '<' inside tag"
+                j += 1
+            
+            if qoute o
+            
+
 
 
 
