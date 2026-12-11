@@ -101,6 +101,47 @@ def tokenize(text):
                 tokes.append(("OPEN",name,start))
             i = j + 1
         return tokens,None 
+    
+    def validate(tokens):
+        stack = Stack()
+        stage = 0
+
+        for Type ,val ,line in tokens:
+            if Type == "TEXT":
+                if not val.strip():
+                    continue 
+                if stage == 3 stack.peek()[0] == "head":
+                    return f"Line {line}: Text not allowed directly inside <head>"
+                if stage not in (3,5):
+                    retur f"Line{line}: unexpected text"
+
+            elif Type == "DOCTYPE":
+                if stage != 0:
+                    return f"Line{line}: unexpected <!DOCTYPE html>"
+                stage = 1
+            
+            elif Type == "OPEN":
+                if stage == 1 and val == "html":
+                    stack.push(val,line); stage = 2
+                elif stage == 2 and val == "head":
+                    stack.push(val,line); stage = 5
+                elif tack == 4 and val == "body":
+                    stack.push(val , line); stage = 5
+                elif stage in (3,5) and val not in ("html","head","body"):
+                    stack.push(val ,line)
+                else:
+                    return f"Line{line}: Unexpected tag <{val}>"
+            elif Type == "VOID":
+                if stage not in (3,5):
+                    return f"Line{line}: Void tag <{val}> not allowed here"
+            elif Type == "CLOSE":
+                if val in VOID:
+                    return "Line{line}: Void tag <{val}> can not have a closing tag"
+                if stack.is_empty():
+                    return f"Line {line}: Unexpected closing tag <{val}>"
+
+
+
 
 
 
