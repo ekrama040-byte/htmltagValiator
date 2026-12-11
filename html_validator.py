@@ -122,6 +122,12 @@ def tokenize(text):
             name = raw.split()[0].lower() if raw else ""
             if not name or not name[0].isalpha() or not name.isalnum():
                 return None, f"Line {start}: Invalid tag name"
+            name = raw.split()[0].lower() if raw else ""
+            if not name or not name[0].isalpha() or not name.isalnum():
+                return None, f"Line {start}: Invalid tag name"
+
+            if not valid_attrs(raw[len(name):]):
+                return None, f"Line {start}: Malformed attribute in <{name}>"
 
             if name in VOID:
                 tokens.append(("VOID", name, start))
@@ -130,7 +136,7 @@ def tokenize(text):
             else:
                 tokens.append(("OPEN", name, start))
             i = j + 1
-
+        
     return tokens, None
 
 
@@ -180,6 +186,7 @@ def validate(tokens):
             if (val, stage) == ("head", 3): stage = 4
             elif (val, stage) == ("body", 5): stage = 6
             elif (val, stage) == ("html", 6): stage = 7
+        
 
     if not stack.is_empty():
         tag, open_line = stack.pop()
