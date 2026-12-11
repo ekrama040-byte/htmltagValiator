@@ -153,7 +153,23 @@ def tokenize(text):
     if stage!= 7:
         return "Incompete HTML document structure"
     return None 
+
+def main():
+    if len(sys.argv)!=2:
+        sys.exit("Usage : python html_validator,py <sample.html>")
+    try:
+        with open(sys.argv[1],encoding ="utf-8") as f:
+            text = f.read()
+    except OSError as e:
+        sys.exit(f"could not read file: {e}")
     
+    tokens, err = tokenize(text)
+    if not err:
+        err = validate(tokens)
+    if err:
+        sys.exit(err)
+    print("Valid HTML under the assignment rules")
+
 
 
 
