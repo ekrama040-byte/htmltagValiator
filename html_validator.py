@@ -122,9 +122,6 @@ def tokenize(text):
             name = raw.split()[0].lower() if raw else ""
             if not name or not name[0].isalpha() or not name.isalnum():
                 return None, f"Line {start}: Invalid tag name"
-            name = raw.split()[0].lower() if raw else ""
-            if not name or not name[0].isalpha() or not name.isalnum():
-                return None, f"Line {start}: Invalid tag name"
 
             if not valid_attrs(raw[len(name):]):
                 return None, f"Line {start}: Malformed attribute in <{name}>"
@@ -199,10 +196,12 @@ def validate(tokens):
 def main():
     if len(sys.argv) != 2:
         sys.exit("Usage: python html_validator.py <sample.html>")
+    if not sys.argv[1].lower().endswith(".html"):
+        sys.exit("Error: Please provide a .html file")
     try:
         with open(sys.argv[1], encoding="utf-8") as f:
             text = f.read()
-    except OSError as e:
+    except (OSError, UnicodeDecodeError) as e:
         sys.exit(f"Could not read file: {e}")
 
     tokens, err = tokenize(text)
@@ -212,20 +211,5 @@ def main():
         sys.exit(err)
     print("Valid HTML under the assignment rules")
 
-
-if __name__ == "__main__":
+if __name__=="__main__":
     main()
-
-
-
-
-
-
-
-
-
-
-
-
-
-
