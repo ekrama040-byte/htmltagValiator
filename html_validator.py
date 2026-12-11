@@ -144,6 +144,16 @@ def tokenize(text):
                     return f"Line {line}: Expected </{top}>, found </{val}>"
             stack.pop()
             if (val, stage) == ("head", 3): stage = 4
+            elif (val, stage) == ("body", 5): stage = 6
+            elif (val, stage) == ("html", 6): stage = 7
+        
+    if not stack.is_empty():
+        tag,open_line = stack.pop()
+        return f"Line {open_line}: Unclosed tag<{tag}>"
+    if stage!= 7:
+        return "Incompete HTML document structure"
+    return None 
+    
 
 
 
