@@ -139,6 +139,12 @@ def tokenize(text):
                     return "Line{line}: Void tag <{val}> can not have a closing tag"
                 if stack.is_empty():
                     return f"Line {line}: Unexpected closing tag <{val}>"
+                top, _ = stack.peek()
+                if top != val:
+                    return f"Line {line}: Expected </{top}>, found </{val}>"
+            stack.pop()
+            if (val, stage) == ("head", 3): stage = 4
+
 
 
 
