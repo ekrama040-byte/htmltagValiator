@@ -19,6 +19,35 @@ class Stack:
     def is_empty(self):
         return len(self.items) == 0
 
+def valid_attrs(s):
+    s = s.lstrip()
+    while s:
+        eq = s.find("=")
+        if eq == -1:
+            return False
+
+        name = s[:eq].rstrip()
+        if not name or not name[0].isalpha():
+            return False
+        for ch in name:
+            if not (ch.isalnum() or ch in "-_:"):
+                return False
+
+        s = s[eq + 1:].lstrip()
+        if not s or s[0] not in "'\"":
+            return False
+
+        quote = s[0]
+        end = s.find(quote, 1)
+        if end == -1:
+            return False
+
+        s = s[end + 1:]
+        if s and not s[0].isspace():
+            return False
+        s = s.lstrip()
+
+    return True
 
 def tokenize(text):
     tokens = []
